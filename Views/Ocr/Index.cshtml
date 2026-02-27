@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "OCR Upload";
+}
+
+<h1>OCR Upload</h1>
+
+<form asp-action="Upload" asp-controller="Ocr" enctype="multipart/form-data" method="post">
+    <div>
+        <label>Select JPG/PNG/PDF:</label>
+        <input type="file" name="file" />
+    </div>
+    <button type="submit">Upload</button>
+</form>
+
+@if (ViewBag.ExtractedText != null)
+{
+    <h2>Extracted Text</h2>
+    <pre>@ViewBag.ExtractedText</pre>
+}
